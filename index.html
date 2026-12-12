@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rosie's Hairpin - cute and affordable hair accessories online shop.">
+  <title>ROSIE'S HAIRPIN | Online Shop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="logged-out">
+
+<div class="topbar">♡ LITTLE THINGS, BIG HAPPINESS — CUTE FINDS PACKED WITH LOVE ♡</div>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <div class="nav">
+    <a class="brand" href="#shop" aria-label="Rosie's Hairpin home">
+      <span class="logo">🎀</span>
+      <span>
+        <strong class="brand-name">ROSIE'S HAIRPIN</strong>
+        <small>THE CUTEST HAIR ACCESSORIES</small>
+      </span>
+    </a>
+
+    <nav class="links" aria-label="Main navigation">
+      <a href="#shop" data-nav="shop">Shop</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#cart" data-nav="cart">🛍 Cart <span class="cart-count" id="cartCount">0</span></a>
+      <span class="user-chip" id="userChip"></span>
+      <button type="button" class="logout-btn" id="logoutBtn">Logout</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= PAGE 1: LOGIN / REGISTER (FIRST PAGE) ================= -->
+  <div class="page" id="page-login">
+    <div class="auth-shell">
+
+      <aside class="auth-art" aria-hidden="true">
+        <div class="art-emoji">🎀</div>
+        <h2>Welcome to<br>Rosie's Hairpin</h2>
+        <p>Log in or create an account to browse 50 cute hair accessories, from everyday clips to gift-ready sets.</p>
+        <ul>
+          <li>🎁 Gift-ready sets & packs</li>
+          <li>🚚 Free delivery on ₱500+</li>
+          <li>🏷 Promo codes: ROSIE10 · PINK20</li>
+        </ul>
+      </aside>
+
+      <section class="panel auth-panel" aria-labelledby="authTitle">
+        <h3 id="authTitle">Let's get started ♡</h3>
+
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab active" id="tabLogin" role="tab" aria-selected="true">Login</button>
+          <button type="button" class="tab" id="tabRegister" role="tab" aria-selected="false">Register</button>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="loginEmail">Email *</label>
+            <input type="email" id="loginEmail" data-validate placeholder="you@email.com" autocomplete="email">
+            <small class="error" id="err-loginEmail"></small>
+          </div>
+          <div class="field">
+            <label for="loginPassword">Password *</label>
+            <input type="password" id="loginPassword" data-validate placeholder="Your password" autocomplete="current-password">
+            <small class="error" id="err-loginPassword"></small>
+          </div>
+          <p class="form-error" id="loginError" aria-live="polite"></p>
+          <button type="submit" class="primary-btn">Login ♡</button>
+        </form>
+
+        <form id="registerForm" novalidate hidden>
+          <div class="field">
+            <label for="regName">Full Name *</label>
+            <input type="text" id="regName" data-validate placeholder="Your full name" autocomplete="name">
+            <small class="error" id="err-regName"></small>
+          </div>
+          <div class="field">
+            <label for="regEmail">Email *</label>
+            <input type="email" id="regEmail" data-validate placeholder="you@email.com" autocomplete="email">
+            <small class="error" id="err-regEmail"></small>
+          </div>
+          <div class="field">
+            <label for="regPassword">Password * (min. 6 characters)</label>
+            <input type="password" id="regPassword" data-validate placeholder="Create a password" autocomplete="new-password">
+            <small class="error" id="err-regPassword"></small>
+          </div>
+          <div class="field">
+            <label for="regConfirm">Confirm Password *</label>
+            <input type="password" id="regConfirm" data-validate placeholder="Repeat your password" autocomplete="new-password">
+            <small class="error" id="err-regConfirm"></small>
+          </div>
+          <p class="form-error" id="registerError" aria-live="polite"></p>
+          <button type="submit" class="primary-btn">Create Account ♡</button>
+        </form>
+
+        <div class="divider"><span>or</span></div>
+        <button type="button" class="ghost-btn" id="demoBtn">✨ Try the demo account</button>
+
+        <p class="hint">Demo only: accounts are saved in this browser (localStorage), not on a real server.</p>
+      </section>
+    </div>
+  </div>
+
+  <!-- ================= PAGE 2: SHOP ================= -->
+  <div class="page" id="page-shop">
+
+    <section class="hero" aria-labelledby="heroTitle">
+      <div>
+        <p class="eyebrow">HELLO, <span id="heroName">FRIEND</span> ♡</p>
+        <h2 id="heroTitle">Pretty hair days<br>start here.</h2>
+        <p class="hero-text">Discover adorable clips, dreamy bows, and sweet little accessories made to make every hairstyle feel special.</p>
+        <a class="hero-btn" href="#collections" id="exploreBtn">Explore the collections →</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">🎀🌷</div>
+    </section>
+
+    <section class="perks" aria-label="Shop perks">
+      <div class="perk">🎁 <b>Pretty Packaging</b><span>Every order is packed with love.</span></div>
+      <div class="perk">🚚 <b>Free Delivery</b><span>On orders of ₱500 and above.</span></div>
+      <div class="perk">🏷 <b>Promo Codes</b><span>Try ROSIE10 or PINK20 at checkout.</span></div>
+    </section>
+
+    <section id="collections" aria-labelledby="collTitle">
+      <div class="section-head">
+        <div>
+          <h2 id="collTitle">Shop by Collection 🎀</h2>
+          <p>Pick a collection to see only those clips.</p>
+        </div>
+      </div>
+      <div class="collections" id="collectionTiles" role="group" aria-label="Product collections"></div>
+    </section>
+
+    <section id="catalog" aria-labelledby="catalogTitle">
+      <div class="section-head">
+        <div>
+          <h2 id="catalogTitle">Our Cute Catalog</h2>
+          <p id="resultCount">Find your next favorite hair accessory.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search">
+          <label for="searchInput" class="sr-only">Search products</label>
+          <input type="search" id="searchInput" placeholder="🔍 Search cute hair accessories...">
+        </div>
+        <div class="toolbar-right">
+          <label for="sortSelect" class="sr-only">Sort products</label>
+          <select id="sortSelect">
+            <option value="default">Sort: Featured</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+            <option value="name">Name: A to Z</option>
+          </select>
+          <button type="button" class="chip" id="wishToggle" aria-pressed="false">♥ Wishlist (<span id="wishCount">0</span>)</button>
+        </div>
+      </div>
+
+      <div id="productArea"></div>
+    </section>
+  </div>
+
+  <!-- ================= PAGE 3: CART + CHECKOUT + ORDER RECORDS ================= -->
+  <div class="page" id="page-cart">
+
+    <div class="section-head">
+      <div>
+        <h2>Your Shopping Bag 🛍</h2>
+        <p>Your cutest picks are waiting for you.</p>
+      </div>
+      <a class="pill-btn" href="#shop">← Continue Shopping</a>
+    </div>
+
+    <section class="layout" aria-label="Cart and order summary">
+      <div class="panel">
+        <h3>Cart Items</h3>
+        <div id="cartItems"></div>
+      </div>
+
+      <aside class="panel" aria-label="Order summary">
+        <h3>Order Summary</h3>
+
+        <label for="promoInput" class="promo-label">Promo code</label>
+        <div class="promo-row">
+          <input type="text" id="promoInput" placeholder="e.g. ROSIE10" autocomplete="off">
+          <button type="button" class="small-btn" id="applyPromoBtn">Apply</button>
+        </div>
+        <p class="promo-msg" id="promoMsg" aria-live="polite"></p>
+
+        <div class="total-line"><span>Subtotal</span><b id="subtotal">₱0.00</b></div>
+        <div class="total-line discount"><span>Discount</span><b id="discount">-₱0.00</b></div>
+        <div class="total-line"><span>Delivery Fee</span><b id="delivery">₱0.00</b></div>
+        <div class="total-line grand"><span>Total</span><span id="total">₱0.00</span></div>
+
+        <button type="button" class="primary-btn" id="goCheckoutBtn">Proceed to Checkout ♡</button>
+        <p class="hint" id="freeShipHint"></p>
+      </aside>
+    </section>
+
+    <!-- CHECKOUT -->
+    <section class="sub-section" id="checkout" aria-labelledby="checkoutTitle">
+      <div class="section-head">
+        <div>
+          <h2 id="checkoutTitle">Checkout & Payment 💌</h2>
+          <p>Fill in your information to place an order.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <form id="checkoutForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="customerName">Customer Name *</label>
+              <input type="text" id="customerName" data-validate placeholder="Enter full name" autocomplete="name">
+              <small class="error" id="err-customerName"></small>
+            </div>
+            <div class="field">
+              <label for="customerPhone">Phone Number *</label>
+              <input type="tel" id="customerPhone" data-validate placeholder="09XXXXXXXXX" autocomplete="tel">
+              <small class="error" id="err-customerPhone"></small>
+            </div>
+            <div class="field full">
+              <label for="customerAddress">Complete Delivery Address *</label>
+              <input type="text" id="customerAddress" data-validate placeholder="House number, street, barangay, city" autocomplete="street-address">
+              <small class="error" id="err-customerAddress"></small>
+            </div>
+          </div>
+
+          <fieldset class="field pay-fieldset">
+            <legend>Choose Payment Method *</legend>
+            <div class="pay-options">
+              <label class="pay-option">
+                <input type="radio" name="payment" value="Cash on Delivery" checked>
+                <span class="cod-icon">🚚</span><span>Cash on Delivery</span>
+              </label>
+              <label class="pay-option">
+                <input type="radio" name="payment" value="GCash">
+                <img src="images/gcash.jpg" alt="GCash logo"><span>GCash</span>
+              </label>
+              <label class="pay-option">
+                <input type="radio" name="payment" value="Maya">
+                <img src="images/maya.jpg" alt="Maya logo"><span>Maya</span>
+              </label>
+            </div>
+            <p class="payment-note" id="paymentNote">Pay in cash when your order arrives.</p>
+          </fieldset>
+
+          <button type="submit" class="primary-btn">Place Order & Generate Receipt ♡</button>
+          <p class="hint">GCash and Maya are payment selections only. This website does not process actual online payments.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ORDER RECORDS -->
+    <section class="sub-section" id="records" aria-labelledby="recordsTitle">
+      <div class="section-head">
+        <div>
+          <h2 id="recordsTitle">Order Records 📒</h2>
+          <p>View your previous orders.</p>
+        </div>
+        <button type="button" class="pill-btn" id="clearRecordsBtn">Clear My Records</button>
+      </div>
+      <div class="panel" id="orderRecords"></div>
+    </section>
+  </div>
+
+  <!-- ================= PAGE 4: ABOUT ================= -->
+  <div class="page" id="page-about">
+    <div class="section-head">
+      <div>
+        <h2>About Rosie's Hairpin 🎀</h2>
+        <p>A small online shop for cute, budget-friendly hair accessories.</p>
+      </div>
+    </div>
+
+    <div class="about-grid">
+      <article class="panel">
+        <h3>Purpose & Customers</h3>
+        <p>Rosie's Hairpin is a personal e-commerce website for students and young women who want affordable, cute hair accessories. What makes it unique is its organized collections, gift-ready sets, promo codes and free delivery for bigger orders.</p>
+      </article>
+
+      <article class="panel">
+        <h3>Scope</h3>
+        <ul>
+          <li><b>Pages:</b> Login/Register, Shop, Cart (with Checkout and Order Records), About</li>
+          <li><b>Features:</b> 50 products in 8 collections, search, sorting, wishlist, quick view, cart, promo codes, checkout, receipt, login</li>
+          <li><b>Users:</b> customers must log in first, then can browse and place orders</li>
+        </ul>
+      </article>
+
+      <article class="panel">
+        <h3>Limitations</h3>
+        <ul>
+          <li>No real server or database. Data is saved in the browser's localStorage.</li>
+          <li>GCash and Maya are selections only, with no real online payment.</li>
+          <li>Passwords are not securely encrypted (demo only).</li>
+          <li>Stock updates only on the current browser.</li>
+        </ul>
+      </article>
+
+      <article class="panel">
+        <h3>Web Technologies Used</h3>
+        <ul>
+          <li>HTML5 (semantic), CSS3 (Grid, Flexbox, media queries), JavaScript (ES6)</li>
+          <li>VS Code, browser DevTools, Git/GitHub</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <h2>ROSIE'S HAIRPIN 🎀</h2>
+  <p>Thank you for shopping small and supporting our little store.</p>
+  <p>Made with ♡ and a touch of pink.</p>
+</footer>
+
+<!-- QUICK VIEW MODAL -->
+<div class="modal" id="viewModal" role="dialog" aria-modal="true" aria-label="Product quick view">
+  <div class="viewbox" id="viewContent"></div>
+</div>
+
+<!-- RECEIPT MODAL -->
+<div class="modal" id="receiptModal" role="dialog" aria-modal="true" aria-label="Order receipt">
+  <div class="receipt" id="receiptContent"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
